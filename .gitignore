@@ -2,6 +2,9 @@
 *.xcodeproj/
 *.xcworkspace/
 
+## Lokale Werkzeug-Konfiguration
+.claude/
+
 ## Xcode / SwiftPM
 .DS_Store
 build/
