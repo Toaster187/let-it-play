@@ -1,0 +1,66 @@
+# XcodeGen spec. The .xcodeproj is generated, not committed:
+#   brew install xcodegen && xcodegen generate && open LetItPlay.xcodeproj
+name: LetItPlay
+options:
+  bundleIdPrefix: app.letitplay
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+packages:
+  InnerTube:
+    path: Packages/InnerTube
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+
+targets:
+  LetItPlay:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: App
+    dependencies:
+      - package: InnerTube
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Let It Play
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: ""
+        # Background audio: playback has to survive the app being backgrounded
+        # or the screen locking, same as any music player.
+        UIBackgroundModes:
+          - audio
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~iphone:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiresFullScreen: false
+        ITSAppUsesNonExemptEncryption: false
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.letitplay.LetItPlay
+        # 1 = iPhone, 2 = iPad. iPad is the primary target, but the layout
+        # adapts either way.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleDefault
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_PREVIEWS: YES
